@@ -1,0 +1,14 @@
+---
+import { site } from "../config.js";
+---
+<footer class="ground on-ink">
+  <span>© {new Date().getFullYear()} {site.name}</span>
+  <span>{site.tagline}</span>
+</footer>
+
+<style>
+  footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+    padding: 2rem var(--edge); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem;
+  }
+</style>

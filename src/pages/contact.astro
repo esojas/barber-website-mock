@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../config.js";
+const whatsapp = `https://wa.me/${site.phone.replace(/\D/g, "")}`;
+---
+<Layout title="Contact">
+  <section class="section first ground on-garnet">
+    <div class="wrap cols">
+      <div class="col" data-enter style="--i:0">
+        <h1>Book your chair</h1>
+        <p>Send us a message with your name, the service and the time you want.</p>
+        <a class="btn" href={whatsapp}>Book on WhatsApp →</a>
+      </div>
+      <div class="col" data-enter style="--i:1">
+        <h2>Visit us</h2>
+        <p>{site.address}</p>
+        <a class="link" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
+        <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+        <h3>Opening hours</h3>
+        <dl>
+          {site.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .col { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  h3 { margin-top: 1rem; }
+  dl { width: 100%; }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; gap: 3rem; } }
+  @media (max-width: 700px) { .section.first { padding-top: 8.5rem; } }
+</style>

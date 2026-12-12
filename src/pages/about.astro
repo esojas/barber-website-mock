@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../config.js";
+---
+<Layout title="About">
+  <section class="section first ground on-ink">
+    <div class="wrap story">
+      <h1 data-enter style="--i:0">Our story</h1>
+      <p data-enter style="--i:1">{site.name} started with a simple idea: a good haircut should never feel rushed. We take time to understand your hair, your routine and the look you want.</p>
+      <p data-enter style="--i:2">Come in for a cut, a beard trim or a hot towel shave, and leave looking sharp.</p>
+      <a class="btn" data-enter style="--i:3" href="/contact">Reserve your chair →</a>
+    </div>
+  </section>
+
+  <section class="section ground on-paper" id="barbers">
+    <div class="wrap">
+      <h2>Our barbers</h2>
+      <div class="barbers">
+        {site.barbers.map((b) => (
+          <article class="card">
+            <div class="frame portrait" role="img" aria-label={b.name}>
+              <div class="img" style={`background-image: url('${b.image}')`}></div>
+            </div>
+            <h3>{b.name}</h3>
+            <p>{b.role}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .story { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .story p { font-size: 1.125rem; max-width: 52ch; }
+  h2 { margin-bottom: 2.5rem; }
+  .barbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2rem; }
+  .portrait { aspect-ratio: 4 / 5; margin-bottom: 1rem; }
+  @media (max-width: 700px) { .section.first { padding-top: 8.5rem; } }
+</style>

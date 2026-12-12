@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap");
+
+/* Client palette: change these per client */
+:root {
+  --ink: #001514;
+  --paper: #FBFFFE;
+  --garnet: #6B0504;
+  --rust: #A3320B;
+  --gold: #E6AF2E;
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --max: 72rem;
+  --edge: max(var(--pad), calc((100vw - var(--max)) / 2));
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Each section picks one flat ground; text, lines and buttons follow it */
+.on-ink    { --bg: var(--ink);    --fg: var(--paper); --muted: rgb(251 255 254 / 0.72); --line: rgb(251 255 254 / 0.18); --accent: var(--gold); --btn-bg: var(--gold); --btn-fg: var(--ink); }
+.on-paper  { --bg: var(--paper);  --fg: var(--ink);   --muted: rgb(0 21 20 / 0.72);     --line: rgb(0 21 20 / 0.16);     --accent: var(--rust); --btn-bg: var(--ink);  --btn-fg: var(--paper); }
+.on-garnet { --bg: var(--garnet); --fg: var(--paper); --muted: rgb(251 255 254 / 0.82); --line: rgb(251 255 254 / 0.28); --accent: var(--gold); --btn-bg: var(--gold); --btn-fg: var(--ink); }
+.ground { background: var(--bg); color: var(--fg); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--paper); font-family: var(--font-body); line-height: 1.7; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent, var(--gold)); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.04em; line-height: 1; text-transform: uppercase; }
+h1 { font-size: clamp(3rem, 7vw, 5.5rem); }
+h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+h3 { font-size: 1.6rem; }
+p { color: var(--muted); max-width: 60ch; }
+.outline { display: block; color: transparent; -webkit-text-stroke: 1px currentColor; }
+
+/* One section per screen, equal edges */
+.section { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 6rem var(--pad); }
+.section.first { padding-top: 9rem; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; }
+
+.eyebrow { display: flex; align-items: center; gap: 0.75rem; color: var(--accent); font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 2rem; height: 1px; background: currentColor; }
+
+/* One button pair, one link look */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0.9rem 1.5rem;
+  background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bg);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  transition: transform 0.2s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px) scale(0.98); }
+.btn-ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--fg); }
+
+.link {
+  display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; letter-spacing: 0.15em; font-size: 0.75rem; text-transform: uppercase;
+  background: linear-gradient(currentColor, currentColor) left calc(100% - 0.6rem) / 0 1px no-repeat;
+  transition: background-size 0.3s var(--ease);
+}
+.link:hover { background-size: 100% 1px; }
+
+/* Cards lift, photos zoom inside their frame */
+.card { transition: transform 0.25s var(--ease); }
+.card:hover { transform: translateY(-2px); }
+.frame { position: relative; overflow: hidden; background: rgb(0 0 0 / 0.22); }
+.frame > .img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.6s var(--ease); }
+.frame:hover > .img { transform: scale(1.03); }
+
+/* Hero enters once on load */
+[data-enter] { animation: enter 0.8s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes enter { from { opacity: 0; transform: translateY(16px); } }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; padding: 0.75rem 1rem; background: var(--gold); color: var(--ink); }
+.skip:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
